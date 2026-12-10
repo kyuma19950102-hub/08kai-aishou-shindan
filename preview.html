@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あなたと相性の良い方は？｜08会</title>
+<style>
+/* デザイン方針（2026-12-10 倉知決定）: 和やかで温かい感じ
+   土台はクリーム色、差し色はテラコッタ（橙茶）、文字は濃い茶色。
+   角は丸く、影は柔らかく。
+   利用者の中心は50代の経営者：文字は大きく、色の差（コントラスト）は強く、
+   押す場所は広く。薄い色の小さな文字は使わない。 */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: #fdf6ec;
+  color: #3d2b1f;
+  line-height: 1.75;
+  font-size: 17px;
+}
+main { max-width: 480px; margin: 0 auto; padding: 28px 18px 56px; }
+.hidden { display: none; }
+.muted { color: #7a6350; font-size: 15px; }
+.demo-note { color: #b34a2a; font-size: 13px; margin-top: 28px; text-align: center; }
+.screen { animation: fadeIn .35s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+h1 { font-size: 30px; line-height: 1.5; text-align: center; margin: 24px 0 12px; }
+#subtitle { text-align: center; font-size: 17px; }
+#meta { text-align: center; }
+h2 { font-size: 23px; line-height: 1.6; }
+h3 { font-size: 19px; margin-top: 28px; }
+
+button.primary {
+  display: block; width: 100%; padding: 18px; font-size: 19px; font-weight: 700;
+  min-height: 60px;
+  background: #c65a2e; color: #fff; border: none; border-radius: 999px;
+  margin-top: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(198, 90, 46, .35);
+}
+button.primary:active { transform: scale(.98); }
+
+.progress { height: 12px; background: #f0ddc4; border-radius: 999px; overflow: hidden; }
+#progress-bar { height: 12px; background: #c65a2e; width: 0; transition: width .25s; border-radius: 999px; }
+#progress-text { text-align: right; margin: 6px 0 0; font-size: 16px; }
+
+#options { display: grid; gap: 14px; margin-top: 20px; }
+#options button {
+  padding: 18px 16px; font-size: 18px; min-height: 60px; text-align: left; background: #fff;
+  border: 2px solid #e5cba6; border-radius: 16px; cursor: pointer; color: #3d2b1f;
+  box-shadow: 0 2px 6px rgba(150, 110, 70, .10);
+}
+#options button:active { background: #fdeeda; border-color: #c65a2e; }
+
+.member-card {
+  background: #fff; border: 2px solid #f0ddc4; border-radius: 20px;
+  padding: 16px; margin-bottom: 14px; box-shadow: 0 3px 10px rgba(150, 110, 70, .10);
+}
+.member-card.main { border-color: #c65a2e; background: #fffaf3; }
+.member-head { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 52px; height: 52px; border-radius: 50%; flex: none;
+  background: #f6cfa8; color: #8a4b21; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 700; overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.member-card .name { font-size: 20px; font-weight: 700; }
+.member-card .feature { font-size: 15px; color: #7a5c40; }
+.member-card .intro { font-size: 16px; margin-top: 10px; }
+.member-card ul { margin: 10px 0 0; padding-left: 20px; font-size: 16px; }
+.member-card ul li::marker { color: #c65a2e; }
+
+.register-box {
+  background: #fff; border: 2px solid #f0ddc4; border-radius: 20px;
+  padding: 18px; margin-top: 28px; box-shadow: 0 3px 10px rgba(150, 110, 70, .10);
+}
+.register-box input {
+  width: 100%; padding: 14px; font-size: 17px; border: 2px solid #e5cba6;
+  border-radius: 12px; margin-top: 10px; background: #fffdf9; color: #3d2b1f;
+}
+
+#start-members { display: flex; justify-content: center; gap: 8px; margin: 20px 0 6px; }
+#start-members .avatar { width: 52px; height: 52px; font-size: 22px; }
+#start-members-label, #start-note { text-align: center; }
+#meta { font-size: 15px; }
+
+button.back {
+  display: block; margin: 22px auto 0; padding: 10px 22px; font-size: 16px;
+  background: none; border: none; color: #7a5c40; cursor: pointer; text-decoration: underline;
+  min-height: 48px;
+}
+
+#loading-text { text-align: center; font-size: 21px; font-weight: 700; margin-top: 120px; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+
+</style>
+</head>
+<body>
+<main id="app">
+  <!-- スタート画面 -->
+  <section id="screen-start" class="screen">
+    <p id="meta" class="muted"></p>
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+    <div id="start-members"></div>
+    <p id="start-members-label" class="muted"></p>
+    <button id="btn-start" class="primary"></button>
+    <p id="start-note" class="muted"></p>
+    <p class="demo-note">※これは仮データの試作です</p>
+  </section>
+
+  <!-- 質問画面 -->
+  <section id="screen-question" class="screen hidden">
+    <div class="progress"><div id="progress-bar"></div></div>
+    <p id="progress-text" class="muted"></p>
+    <h2 id="question-text"></h2>
+    <div id="options"></div>
+    <button id="btn-back" class="back hidden">← もどる</button>
+  </section>
+
+  <!-- 診断中画面 -->
+  <section id="screen-loading" class="screen hidden">
+    <p id="loading-text"></p>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="screen-result" class="screen hidden">
+    <h2 id="result-heading"></h2>
+    <div id="result-main"></div>
+    <h3 id="others-heading"></h3>
+    <div id="result-others"></div>
+    <div class="register-box">
+      <h3 id="register-heading"></h3>
+      <p id="register-body"></p>
+      <input id="email" type="email" inputmode="email" placeholder="メールアドレス" autocomplete="email">
+      <button id="btn-register" class="primary"></button>
+      <p id="register-note" class="muted"></p>
+      <p id="register-status" class="muted"></p>
+    </div>
+    <p id="thanks" class="hidden"></p>
+  </section>
+</main>
+<script>
+// 設定データ（付け替え部分）: 設問・メンバー・文言はここだけ差し替える。
+// 現在はすべて仮データ。本番では questions / members.answers / 紹介文を差し替える。
+const CONFIG = {
+  texts: {
+    title: "あなたと相性の良い方は？",
+    subtitle: "08会メンバー5人の中から、あなたと相性のいい人をお伝えします",
+    meta: "約2分・全20問・ログイン不要",
+    startButton: "診断をはじめる",
+    resultHeading: "あなたと相性のいい人は、こんな感じです",
+    othersHeading: "08会のメンバーは、こんな方たちです",
+    registerHeading: "よければ、こちらに登録をお願いします",
+    registerBody: "登録いただいた方には、私たち08会からご挨拶させていただきます。",
+    registerNote: "登録は任意です。しなくても診断結果はこのまま見られます。",
+    startMembersLabel: "08会メンバー5名",
+    startNote: "所要時間：約2分／登録は結果の後で、任意です",
+    loadingText: "診断しています…",
+    registerButton: "登録する",
+    thanks: "ありがとうございました。08会のメンバーと、ぜひお話ししてみてください。"
+  },
+  // 登録データの送信先（Apps ScriptのURL）。空の間はデモ動作（送信せず画面内のみ）。
+  endpoint: "https://script.google.com/macros/s/AKfycbycpQJaVH4-rUwX1mkPnGdbHecxVimCW5oLBEN-U2meXwHz-c_fMNbZHbi2ca4m5C3l/exec",
+  questions: [
+    { text: "休みの日は、どう過ごしたい？", options: ["家でゆっくり", "外に出かける", "仲間と集まる", "一人で趣味に没頭"], common: "休日の過ごし方が近い" },
+    { text: "旅行に行くなら？", options: ["温泉でまったり", "グルメ巡り", "アクティブに動く", "計画なしの気まま旅"], common: "旅の好みが近い" },
+    { text: "飲み会ではどっち？", options: ["聞き役が多い", "話し役が多い", "場を盛り上げる", "静かに味わう"], common: "飲み会での雰囲気が近い" },
+    { text: "好きな季節は？", options: ["春", "夏", "秋", "冬"], common: "好きな季節が同じ" },
+    { text: "朝型？夜型？", options: ["完全な朝型", "どちらかといえば朝型", "どちらかといえば夜型", "完全な夜型"], common: "生活リズムが近い" },
+    { text: "買い物はどうする？", options: ["即決する", "じっくり比較する", "人に相談して決める", "直感で選ぶ"], common: "買い物の決め方が近い" },
+    { text: "仕事で大事にしたいのは？", options: ["信頼関係", "スピード", "丁寧さ", "新しい挑戦"], common: "仕事で大事にするものが近い" },
+    { text: "休日に食べたいのは？", options: ["焼肉", "寿司", "ラーメン", "カフェごはん"], common: "食の好みが近い" },
+    { text: "お酒は？", options: ["ビール派", "ハイボール派", "日本酒派", "あまり飲まない"], common: "お酒の好みが近い" },
+    { text: "映画やドラマは？", options: ["感動もの", "笑えるもの", "考えさせられるもの", "アクション"], common: "映像の好みが近い" },
+    { text: "音楽は？", options: ["懐かしの曲", "今のヒット曲", "ライブで聴きたい", "あまり聴かない"], common: "音楽の好みが近い" },
+    { text: "運動は？", options: ["定期的にやる", "たまにやる", "観るのが好き", "あまりしない"], common: "運動との付き合い方が近い" },
+    { text: "計画は立てる派？", options: ["きっちり立てる", "大まかに立てる", "行き当たりばったり", "人に任せる"], common: "計画の立て方が近い" },
+    { text: "新しいものへの姿勢は？", options: ["すぐ試す", "様子を見てから", "慎重に選ぶ", "今のままでいい"], common: "新しいものへの姿勢が近い" },
+    { text: "相談されると？", options: ["じっくり聞く", "解決策を考える", "自分の経験を話す", "専門家につなぐ"], common: "相談への向き合い方が近い" },
+    { text: "地元・名古屋の好きなところは？", options: ["食文化", "人の温かさ", "ビジネスの活気", "暮らしやすさ"], common: "地元の見方が近い" },
+    { text: "休みの前の夜は？", options: ["早く寝る", "夜更かしする", "飲みに行く", "家族と過ごす"], common: "夜の過ごし方が近い" },
+    { text: "SNSは？", options: ["よく投稿する", "見る専門", "仕事で使う", "あまり使わない"], common: "SNSとの付き合い方が近い" },
+    { text: "困ったときは？", options: ["まず自分で考える", "すぐ人に聞く", "調べまくる", "一晩寝かせる"], common: "困ったときの動き方が近い" },
+    { text: "これから挑戦したいのは？", options: ["新しい事業", "学び直し", "健康づくり", "仲間づくり"], common: "これからの挑戦が近い" }
+  ],
+  // answers: 各設問でそのメンバーが選ぶ選択肢の番号（0始まり）。仮データ。
+  members: [
+    { name: "坂井聡佑", feature: "（特徴は仮）落ち着いて話を聞くタイプ", intro: "（事業紹介は仮）ここに事業紹介が入ります。", answers: [0,0,0,0,0,1,0,1,0,0,1,1,1,2,0,1,0,1,0,3] },
+    { name: "小助川拓也", feature: "（特徴は仮）アイデアが次々出てくるタイプ", intro: "（事業紹介は仮）ここに事業紹介が入ります。", answers: [2,1,1,1,2,3,3,0,1,1,1,0,2,0,2,2,2,0,1,0] },
+    { name: "水野将太", feature: "（特徴は仮）コツコツ丁寧に進めるタイプ", intro: "（事業紹介は仮）ここに事業紹介が入ります。", answers: [1,2,3,2,1,1,2,2,2,3,0,0,0,1,1,0,1,2,2,1] },
+    { name: "倉知優馬", feature: "（特徴は仮）仕組みを作って進めるタイプ", intro: "（事業紹介は仮）ここに事業紹介が入ります。", answers: [3,3,0,2,0,1,0,3,1,2,2,1,0,0,0,2,3,2,2,0] },
+    { name: "松任弘樹", feature: "（特徴は仮）場を温めるムードメーカー", intro: "（事業紹介は仮）ここに事業紹介が入ります。", answers: [2,0,2,1,3,0,1,0,0,1,0,2,3,0,3,1,2,0,3,3] }
+  ]
+};
+if (typeof module !== "undefined") module.exports = CONFIG;
+
+</script>
+<script>
+// 診断ロジック（ブラウザとシミュレーションの両方から使う共通部品）
+// 方針: 一致した答えが珍しいほど高得点（珍しさで重み付け）。
+// 点数・順位は画面に出さない。内部の並び順だけに使う。
+(function (global) {
+  function rarityWeights(config) {
+    // 各設問・各選択肢を「何人のメンバーが選んでいるか」数え、珍しさを重みに変換
+    return config.questions.map(function (q, qi) {
+      return q.options.map(function (_, oi) {
+        var count = config.members.filter(function (m) { return m.answers[qi] === oi; }).length;
+        return count; // 一致者数。スコア計算時に (人数 - 一致者数 + 1) を加点
+      });
+    });
+  }
+
+  function diagnose(config, answers, rng) {
+    rng = rng || Math.random;
+    var counts = rarityWeights(config);
+    var scored = config.members.map(function (m, mi) {
+      var score = 0;
+      var commons = [];
+      answers.forEach(function (a, qi) {
+        if (a === m.answers[qi]) {
+          score += config.members.length - counts[qi][a] + 1;
+          commons.push(config.questions[qi].common);
+        }
+      });
+      return { member: m, index: mi, score: score, commons: commons, jitter: rng() };
+    });
+    // 同点はランダム（jitter）で並びを変える。点数そのものは外に出さない。
+    scored.sort(function (x, y) { return (y.score - x.score) || (y.jitter - x.jitter); });
+    var main = scored.slice(0, 2).map(function (s) {
+      return { name: s.member.name, feature: s.member.feature, intro: s.member.intro, photo: s.member.photo || "", commons: s.commons.slice(0, 3) };
+    });
+    // 他のメンバーも「その他」にせず、一人ひとり同じ重みで紹介する（順番はランダム）
+    var others = scored.slice(2).map(function (s) {
+      return { name: s.member.name, feature: s.member.feature, intro: s.member.intro, photo: s.member.photo || "" };
+    });
+    others.sort(function () { return rng() - 0.5; });
+    return { main: main, others: others };
+  }
+
+  var api = { diagnose: diagnose, rarityWeights: rarityWeights };
+  if (typeof module !== "undefined") module.exports = api;
+  global.DiagnosisLogic = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+// 画面の動き（プログラム本体）: 内容は config.js から読むだけ
+(function () {
+  var answers = [];
+  var current = 0;
+  var lastResult = null;
+
+  function show(id) {
+    ["screen-start", "screen-question", "screen-loading", "screen-result"].forEach(function (s) {
+      document.getElementById(s).classList.toggle("hidden", s !== id);
+    });
+  }
+
+  // 最後の質問のあと、少しだけ「診断中」の間を置いてから結果を出す（UX決定 2026-12-10）
+  function finishQuestions() {
+    show("screen-loading");
+    setTimeout(renderResult, 1200);
+  }
+
+  function renderQuestion() {
+    var q = CONFIG.questions[current];
+    document.getElementById("progress-bar").style.width = (current / CONFIG.questions.length * 100) + "%";
+    document.getElementById("progress-text").textContent = (current + 1) + " / " + CONFIG.questions.length;
+    document.getElementById("question-text").textContent = q.text;
+    var box = document.getElementById("options");
+    box.innerHTML = "";
+    q.options.forEach(function (opt, oi) {
+      var b = document.createElement("button");
+      b.textContent = opt;
+      b.onclick = function () {
+        answers[current] = oi;
+        current++;
+        if (current < CONFIG.questions.length) renderQuestion(); else finishQuestions();
+      };
+      box.appendChild(b);
+    });
+    // 「もどる」: 1つ前の質問に戻れる（UX決定 2026-12-10）。最初の質問では出さない
+    var back = document.getElementById("btn-back");
+    back.classList.toggle("hidden", current === 0);
+    back.onclick = function () {
+      if (current > 0) { current--; renderQuestion(); }
+    };
+  }
+
+  function memberCard(m, isMain) {
+    var div = document.createElement("div");
+    div.className = "member-card" + (isMain ? " main" : "");
+    var html = '<div class="member-head"><div class="avatar"></div><div><div class="name"></div><div class="feature"></div></div></div><div class="intro"></div>';
+    if (isMain && m.commons && m.commons.length) {
+      html += "<ul>" + m.commons.map(function (c) { return "<li></li>"; }).join("") + "</ul>";
+    }
+    div.innerHTML = html;
+    var avatar = div.querySelector(".avatar");
+    if (m.photo) {
+      var img = document.createElement("img");
+      img.src = m.photo; img.alt = m.name;
+      avatar.appendChild(img);
+    } else {
+      avatar.textContent = m.name.charAt(0); // 写真が入るまでは名前の頭文字
+    }
+    div.querySelector(".name").textContent = m.name;
+    div.querySelector(".feature").textContent = m.feature;
+    div.querySelector(".intro").textContent = m.intro;
+    if (isMain && m.commons) {
+      div.querySelectorAll("li").forEach(function (li, i) { li.textContent = m.commons[i]; });
+    }
+    return div;
+  }
+
+  function renderResult() {
+    lastResult = DiagnosisLogic.diagnose(CONFIG, answers);
+    var mainBox = document.getElementById("result-main");
+    mainBox.innerHTML = "";
+    lastResult.main.forEach(function (m) { mainBox.appendChild(memberCard(m, true)); });
+    var othersBox = document.getElementById("result-others");
+    othersBox.innerHTML = "";
+    lastResult.others.forEach(function (m) { othersBox.appendChild(memberCard(m, false)); });
+    show("screen-result");
+  }
+
+  function register() {
+    var email = document.getElementById("email").value.trim();
+    var status = document.getElementById("register-status");
+    if (!email) { status.textContent = "メールアドレスを入力してください。"; return; }
+    var payload = { email: email, answers: answers, main: lastResult.main.map(function (m) { return m.name; }), at: new Date().toISOString() };
+    if (!CONFIG.endpoint) {
+      // デモ動作: 送信先未設定の間は画面内だけで完了扱いにする
+      status.textContent = "（デモ）登録を受け付けました。送信先は未設定です。";
+      document.getElementById("thanks").classList.remove("hidden");
+      return;
+    }
+    fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) })
+      .then(function () {
+        status.textContent = "登録ありがとうございました。";
+        document.getElementById("thanks").classList.remove("hidden");
+      })
+      .catch(function () { status.textContent = "送信できませんでした。もう一度お試しください。"; });
+  }
+
+  // 初期表示
+  var t = CONFIG.texts;
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("subtitle").textContent = t.subtitle;
+  document.getElementById("meta").textContent = t.meta;
+  document.getElementById("btn-start").textContent = t.startButton;
+  document.getElementById("result-heading").textContent = t.resultHeading;
+  document.getElementById("others-heading").textContent = t.othersHeading;
+  document.getElementById("register-heading").textContent = t.registerHeading;
+  document.getElementById("register-body").textContent = t.registerBody;
+  document.getElementById("register-note").textContent = t.registerNote;
+  document.getElementById("btn-register").textContent = t.registerButton;
+  document.getElementById("thanks").textContent = t.thanks;
+  document.getElementById("start-members-label").textContent = t.startMembersLabel;
+  document.getElementById("start-note").textContent = t.startNote;
+  document.getElementById("loading-text").textContent = t.loadingText;
+  // スタート画面の顔マーク（写真が入れば写真、なければ頭文字）: 全員同じ扱い
+  var strip = document.getElementById("start-members");
+  CONFIG.members.forEach(function (m) {
+    var d = document.createElement("div");
+    d.className = "avatar";
+    if (m.photo) {
+      var img = document.createElement("img");
+      img.src = m.photo; img.alt = m.name;
+      d.appendChild(img);
+    } else {
+      d.textContent = m.name.charAt(0);
+    }
+    strip.appendChild(d);
+  });
+  document.getElementById("btn-start").onclick = function () { show("screen-question"); renderQuestion(); };
+  document.getElementById("btn-register").onclick = register;
+})();
+
+</script>
+</body>
+</html>

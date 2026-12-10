@@ -1,23 +1,87 @@
+/* デザイン方針（2026-12-10 倉知決定）: 和やかで温かい感じ
+   土台はクリーム色、差し色はテラコッタ（橙茶）、文字は濃い茶色。
+   角は丸く、影は柔らかく。
+   利用者の中心は50代の経営者：文字は大きく、色の差（コントラスト）は強く、
+   押す場所は広く。薄い色の小さな文字は使わない。 */
 * { box-sizing: border-box; }
-body { margin: 0; font-family: sans-serif; background: #f6f4ef; color: #222; }
-main { max-width: 480px; margin: 0 auto; padding: 24px 16px 48px; }
+body {
+  margin: 0;
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: #fdf6ec;
+  color: #3d2b1f;
+  line-height: 1.75;
+  font-size: 17px;
+}
+main { max-width: 480px; margin: 0 auto; padding: 28px 18px 56px; }
 .hidden { display: none; }
-.muted { color: #777; font-size: 13px; }
-.demo-note { color: #b00; font-size: 12px; margin-top: 24px; }
-h1 { font-size: 26px; line-height: 1.4; }
-h2 { font-size: 20px; line-height: 1.5; }
-button.primary { display: block; width: 100%; padding: 14px; font-size: 16px; font-weight: 700;
-  background: #2f6f4f; color: #fff; border: none; border-radius: 12px; margin-top: 16px; cursor: pointer; }
-.progress { height: 8px; background: #e3ded2; border-radius: 4px; overflow: hidden; }
-#progress-bar { height: 8px; background: #2f6f4f; width: 0; transition: width .2s; }
-#options { display: grid; gap: 10px; margin-top: 16px; }
-#options button { padding: 14px; font-size: 16px; text-align: left; background: #fff;
-  border: 1px solid #ccc; border-radius: 12px; cursor: pointer; }
-.member-card { background: #fff; border: 1px solid #ddd; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-.member-card.main { border: 2px solid #2f6f4f; }
-.member-card .name { font-size: 17px; font-weight: 700; }
-.member-card .feature { font-size: 13px; color: #555; margin-top: 4px; }
-.member-card .intro { font-size: 13px; margin-top: 8px; }
-.member-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; }
-.register-box { background: #fff; border: 1px solid #ddd; border-radius: 14px; padding: 14px; margin-top: 20px; }
-.register-box input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 10px; margin-top: 8px; }
+.muted { color: #7a6350; font-size: 15px; }
+.demo-note { color: #b34a2a; font-size: 13px; margin-top: 28px; text-align: center; }
+.screen { animation: fadeIn .35s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+h1 { font-size: 30px; line-height: 1.5; text-align: center; margin: 24px 0 12px; }
+#subtitle { text-align: center; font-size: 17px; }
+#meta { text-align: center; }
+h2 { font-size: 23px; line-height: 1.6; }
+h3 { font-size: 19px; margin-top: 28px; }
+
+button.primary {
+  display: block; width: 100%; padding: 18px; font-size: 19px; font-weight: 700;
+  min-height: 60px;
+  background: #c65a2e; color: #fff; border: none; border-radius: 999px;
+  margin-top: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(198, 90, 46, .35);
+}
+button.primary:active { transform: scale(.98); }
+
+.progress { height: 12px; background: #f0ddc4; border-radius: 999px; overflow: hidden; }
+#progress-bar { height: 12px; background: #c65a2e; width: 0; transition: width .25s; border-radius: 999px; }
+#progress-text { text-align: right; margin: 6px 0 0; font-size: 16px; }
+
+#options { display: grid; gap: 14px; margin-top: 20px; }
+#options button {
+  padding: 18px 16px; font-size: 18px; min-height: 60px; text-align: left; background: #fff;
+  border: 2px solid #e5cba6; border-radius: 16px; cursor: pointer; color: #3d2b1f;
+  box-shadow: 0 2px 6px rgba(150, 110, 70, .10);
+}
+#options button:active { background: #fdeeda; border-color: #c65a2e; }
+
+.member-card {
+  background: #fff; border: 2px solid #f0ddc4; border-radius: 20px;
+  padding: 16px; margin-bottom: 14px; box-shadow: 0 3px 10px rgba(150, 110, 70, .10);
+}
+.member-card.main { border-color: #c65a2e; background: #fffaf3; }
+.member-head { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 52px; height: 52px; border-radius: 50%; flex: none;
+  background: #f6cfa8; color: #8a4b21; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 700; overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.member-card .name { font-size: 20px; font-weight: 700; }
+.member-card .feature { font-size: 15px; color: #7a5c40; }
+.member-card .intro { font-size: 16px; margin-top: 10px; }
+.member-card ul { margin: 10px 0 0; padding-left: 20px; font-size: 16px; }
+.member-card ul li::marker { color: #c65a2e; }
+
+.register-box {
+  background: #fff; border: 2px solid #f0ddc4; border-radius: 20px;
+  padding: 18px; margin-top: 28px; box-shadow: 0 3px 10px rgba(150, 110, 70, .10);
+}
+.register-box input {
+  width: 100%; padding: 14px; font-size: 17px; border: 2px solid #e5cba6;
+  border-radius: 12px; margin-top: 10px; background: #fffdf9; color: #3d2b1f;
+}
+
+#start-members { display: flex; justify-content: center; gap: 8px; margin: 20px 0 6px; }
+#start-members .avatar { width: 52px; height: 52px; font-size: 22px; }
+#start-members-label, #start-note { text-align: center; }
+#meta { font-size: 15px; }
+
+button.back {
+  display: block; margin: 22px auto 0; padding: 10px 22px; font-size: 16px;
+  background: none; border: none; color: #7a5c40; cursor: pointer; text-decoration: underline;
+  min-height: 48px;
+}
+
+#loading-text { text-align: center; font-size: 21px; font-weight: 700; margin-top: 120px; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
