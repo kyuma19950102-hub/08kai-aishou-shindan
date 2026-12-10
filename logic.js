@@ -29,11 +29,11 @@
     // 同点はランダム（jitter）で並びを変える。点数そのものは外に出さない。
     scored.sort(function (x, y) { return (y.score - x.score) || (y.jitter - x.jitter); });
     var main = scored.slice(0, 2).map(function (s) {
-      return { name: s.member.name, feature: s.member.feature, intro: s.member.intro, commons: s.commons.slice(0, 3) };
+      return { name: s.member.name, feature: s.member.feature, intro: s.member.intro, photo: s.member.photo || "", commons: s.commons.slice(0, 3) };
     });
     // 他のメンバーも「その他」にせず、一人ひとり同じ重みで紹介する（順番はランダム）
     var others = scored.slice(2).map(function (s) {
-      return { name: s.member.name, feature: s.member.feature, intro: s.member.intro };
+      return { name: s.member.name, feature: s.member.feature, intro: s.member.intro, photo: s.member.photo || "" };
     });
     others.sort(function () { return rng() - 0.5; });
     return { main: main, others: others };

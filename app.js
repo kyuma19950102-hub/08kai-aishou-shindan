@@ -32,11 +32,19 @@
   function memberCard(m, isMain) {
     var div = document.createElement("div");
     div.className = "member-card" + (isMain ? " main" : "");
-    var html = '<div class="name"></div><div class="feature"></div><div class="intro"></div>';
+    var html = '<div class="member-head"><div class="avatar"></div><div><div class="name"></div><div class="feature"></div></div></div><div class="intro"></div>';
     if (isMain && m.commons && m.commons.length) {
       html += "<ul>" + m.commons.map(function (c) { return "<li></li>"; }).join("") + "</ul>";
     }
     div.innerHTML = html;
+    var avatar = div.querySelector(".avatar");
+    if (m.photo) {
+      var img = document.createElement("img");
+      img.src = m.photo; img.alt = m.name;
+      avatar.appendChild(img);
+    } else {
+      avatar.textContent = m.name.charAt(0); // 写真が入るまでは名前の頭文字
+    }
     div.querySelector(".name").textContent = m.name;
     div.querySelector(".feature").textContent = m.feature;
     div.querySelector(".intro").textContent = m.intro;
