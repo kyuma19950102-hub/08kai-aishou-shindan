@@ -15,7 +15,7 @@ const CONFIG = {
     thanks: "ありがとうございました。08会のメンバーと、ぜひお話ししてみてください。"
   },
   // 登録データの送信先（Apps ScriptのURL）。空の間はデモ動作（送信せず画面内のみ）。
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbycpQJaVH4-rUwX1mkPnGdbHecxVimCW5oLBEN-U2meXwHz-c_fMNbZHbi2ca4m5C3l/exec",
   questions: [
     { text: "休みの日は、どう過ごしたい？", options: ["家でゆっくり", "外に出かける", "仲間と集まる", "一人で趣味に没頭"], common: "休日の過ごし方が近い" },
     { text: "旅行に行くなら？", options: ["温泉でまったり", "グルメ巡り", "アクティブに動く", "計画なしの気まま旅"], common: "旅の好みが近い" },
