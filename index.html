@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あなたと相性の良い方は？｜08会</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <!-- スタート画面 -->
+  <section id="screen-start" class="screen">
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+    <p id="meta" class="muted"></p>
+    <button id="btn-start" class="primary"></button>
+    <p class="demo-note">※これは仮データの試作です</p>
+  </section>
+
+  <!-- 質問画面 -->
+  <section id="screen-question" class="screen hidden">
+    <div class="progress"><div id="progress-bar"></div></div>
+    <p id="progress-text" class="muted"></p>
+    <h2 id="question-text"></h2>
+    <div id="options"></div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="screen-result" class="screen hidden">
+    <h2 id="result-heading"></h2>
+    <div id="result-main"></div>
+    <h3 id="others-heading"></h3>
+    <div id="result-others"></div>
+    <div class="register-box">
+      <h3 id="register-heading"></h3>
+      <p id="register-body"></p>
+      <input id="email" type="email" inputmode="email" placeholder="メールアドレス" autocomplete="email">
+      <button id="btn-register" class="primary"></button>
+      <p id="register-note" class="muted"></p>
+      <p id="register-status" class="muted"></p>
+    </div>
+    <p id="thanks" class="hidden"></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
