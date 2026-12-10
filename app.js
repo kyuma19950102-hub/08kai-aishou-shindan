@@ -5,9 +5,15 @@
   var lastResult = null;
 
   function show(id) {
-    ["screen-start", "screen-question", "screen-result"].forEach(function (s) {
+    ["screen-start", "screen-question", "screen-loading", "screen-result"].forEach(function (s) {
       document.getElementById(s).classList.toggle("hidden", s !== id);
     });
+  }
+
+  // 最後の質問のあと、少しだけ「診断中」の間を置いてから結果を出す（UX決定 2026-12-10）
+  function finishQuestions() {
+    show("screen-loading");
+    setTimeout(renderResult, 1200);
   }
 
   function renderQuestion() {
@@ -23,10 +29,16 @@
       b.onclick = function () {
         answers[current] = oi;
         current++;
-        if (current < CONFIG.questions.length) renderQuestion(); else renderResult();
+        if (current < CONFIG.questions.length) renderQuestion(); else finishQuestions();
       };
       box.appendChild(b);
     });
+    // 「もどる」: 1つ前の質問に戻れる（UX決定 2026-12-10）。最初の質問では出さない
+    var back = document.getElementById("btn-back");
+    back.classList.toggle("hidden", current === 0);
+    back.onclick = function () {
+      if (current > 0) { current--; renderQuestion(); }
+    };
   }
 
   function memberCard(m, isMain) {
@@ -97,6 +109,23 @@
   document.getElementById("register-note").textContent = t.registerNote;
   document.getElementById("btn-register").textContent = t.registerButton;
   document.getElementById("thanks").textContent = t.thanks;
+  document.getElementById("start-members-label").textContent = t.startMembersLabel;
+  document.getElementById("start-note").textContent = t.startNote;
+  document.getElementById("loading-text").textContent = t.loadingText;
+  // スタート画面の顔マーク（写真が入れば写真、なければ頭文字）: 全員同じ扱い
+  var strip = document.getElementById("start-members");
+  CONFIG.members.forEach(function (m) {
+    var d = document.createElement("div");
+    d.className = "avatar";
+    if (m.photo) {
+      var img = document.createElement("img");
+      img.src = m.photo; img.alt = m.name;
+      d.appendChild(img);
+    } else {
+      d.textContent = m.name.charAt(0);
+    }
+    strip.appendChild(d);
+  });
   document.getElementById("btn-start").onclick = function () { show("screen-question"); renderQuestion(); };
   document.getElementById("btn-register").onclick = register;
 })();

@@ -10,10 +10,13 @@
 <main id="app">
   <!-- スタート画面 -->
   <section id="screen-start" class="screen">
+    <p id="meta" class="muted"></p>
     <h1 id="title"></h1>
     <p id="subtitle"></p>
-    <p id="meta" class="muted"></p>
+    <div id="start-members"></div>
+    <p id="start-members-label" class="muted"></p>
     <button id="btn-start" class="primary"></button>
+    <p id="start-note" class="muted"></p>
     <p class="demo-note">※これは仮データの試作です</p>
   </section>
 
@@ -23,6 +26,12 @@
     <p id="progress-text" class="muted"></p>
     <h2 id="question-text"></h2>
     <div id="options"></div>
+    <button id="btn-back" class="back hidden">← もどる</button>
+  </section>
+
+  <!-- 診断中画面 -->
+  <section id="screen-loading" class="screen hidden">
+    <p id="loading-text"></p>
   </section>
 
   <!-- 結果画面 -->

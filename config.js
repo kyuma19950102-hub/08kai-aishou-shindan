@@ -10,7 +10,10 @@ const CONFIG = {
     othersHeading: "08会のメンバーは、こんな方たちです",
     registerHeading: "よければ、こちらに登録をお願いします",
     registerBody: "登録いただいた方には、私たち08会からご挨拶させていただきます。",
-    registerNote: "※文言は仮です。利用目的はこの内容に沿って正式に明記します。",
+    registerNote: "登録は任意です。しなくても診断結果はこのまま見られます。",
+    startMembersLabel: "08会メンバー5名",
+    startNote: "所要時間：約2分／登録は結果の後で、任意です",
+    loadingText: "診断しています…",
     registerButton: "登録する",
     thanks: "ありがとうございました。08会のメンバーと、ぜひお話ししてみてください。"
   },
